@@ -17,6 +17,15 @@ def collage(batch_i, batch_j):
     interpolation = None
     
     ### YOUR CODE HERE
+    mid_row = im_size // 2
+    mid_col = im_size // 2
+
+    result = np.empty_like(batch_i)
+    result[:, :mid_row, :mid_col] = batch_j[:, :mid_row, :mid_col]
+    result[:, mid_row:, mid_col:] = batch_j[:, mid_row:, mid_col:]
+    result[:, :mid_row, mid_col:] = batch_i[:, :mid_row, mid_col:]
+    result[:, mid_row:, :mid_col] = batch_i[:, mid_row:, :mid_col]
+    interpolation = 0.5
     ### END CODE
 
     return result, interpolation
@@ -32,6 +41,9 @@ def mixup(batch_i, batch_j, alpha=0.3):
     result = None
 
     ### YOUR CODE HERE
+    im_size = batch_i.shape[1]
+    assert im_size == batch_i.shape[2]
+    result = (interpolation * batch_i) + ((1 - interpolation) * batch_j)
     ### END CODE
 
     return result, interpolation
